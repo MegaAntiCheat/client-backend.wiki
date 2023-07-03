@@ -4,9 +4,64 @@
 
 **Current API version**: `v1` (all current endpoints will of the form `mac/<endpoint>/v1`)
 
-**Do:** Remeber [best-practices](https://blog.dreamfactory.com/best-practices-for-naming-rest-api-endpoints/#:~:text=In%20general%2C%20URIs%20should%20be,.example.com%2FgetUsers.) when naming API endpoints.
+**Do:** 
+
+- Remember [best-practices](https://blog.dreamfactory.com/best-practices-for-naming-rest-api-endpoints/#:~:text=In%20general%2C%20URIs%20should%20be,.example.com%2FgetUsers.) when naming API endpoints.
+- Remember [JSON conventions](https://google.github.io/styleguide/jsoncstyleguide.xml)
 
 ***
+
+## game
+
+**Endpoint URL**: `mac/game/v1`
+### GET
+
+**Payload**:
+```json
+{}
+```
+> No payload required. This endpoint should be hit every time the player joins a new lobby/game. To update a lobby, use `mac/user/v#` instead.
+
+**Response**:
+```json
+"server": {
+  "players": [
+    "76561198210264393": {
+      "isSelf": false,
+      "name": "x",
+      "steamInfo": {
+        "accountName": "x",
+        "pfp": "x",
+        "steamID": "x",
+        "vacBans": "x",
+        //...Any Other info you can find
+      },
+      "gameInfo": {
+        "team": "RED"
+        "ping": 64,
+        "kills": 0,
+        "deaths": 0,
+        //...
+      },
+      "localVerdict": "Cheater",
+      "databaseVerdict": "Suspicious",
+    },
+    {
+      //....
+    }
+  ],
+  "map": "X",
+  "ip": "X",
+  "maxPlayers": 32,
+  "players": 17,
+  "gamemode": {
+    "matchmaking": false,
+    "type": "Arena",
+    "vanilla": false
+  }
+}
+```
+> Response contains server data, game details such as map, IP and gamemode, and a list of every player in the game (including self)
 
 ## user
 
@@ -16,40 +71,45 @@
 **Payload**:
 ```json
 {
-  "steamID64": ["xyz", "abc"]
+  "steamID64": ["xyz", "abc"],
+  "name": ["foo", "bar"]
 }
 ```
-> The payload shall consist of a list of `steamID64` values
+> The payload shall consist of a list of `steamID64` values OR a list of in-game names of players to fetch. Either may be null or the empty list.
 
 **Response**:
 ```json
 {
   "players": [
     "abc": {
-     "gamename": "x",
-     "accountDetails": [
+      "isSelf": false,
       "name": "x",
-      "pfp": "x",
-      "steamID": {
-        "steamID1": "x",
-        "steamID3": "x",
-        "steamID64": "abc"
+      "steamInfo": {
+        "accountName": "x",
+        "pfp": "x",
+        "steamID": "x",
+        "vacBans": "x",
+        //...Any Other info you can find
       },
-      "vacBans": "x",
-      ...Any Other info you can find
-     ],
-     "team": "RED"
-     "isClient": false,
-     "gameData": {
-       "kills": 0,
-       "deaths": 0,
-       ...
-     },
-     "verdict": "Suspicious",
+      "gameInfo": {
+        "team": "RED"
+        "ping": 64,
+        "kills": 0,
+        "deaths": 0,
+        //...
+      },
+      "localVerdict": "Cheater",
+      "databaseVerdict": "Suspicious",
+    },
+    {
+      "isSelf": false,
+      "name": "foo",
+      //....
     }
   ],
   "errors": {
-    "xyz": "Player not found in game."
+    "xyz": "Player not found in game.",
+    "bar": "Player not found in game."
   },
 }
 ```
@@ -61,7 +121,7 @@
 ```json
 {
   "<steamID64>": {
-    "verdict": "abc"
+    "localVerdict": "abc"
   } 
 }
 ```
