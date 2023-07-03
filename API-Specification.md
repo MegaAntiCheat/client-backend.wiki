@@ -2,7 +2,7 @@
 
 **WIP** all contents of this page are subject to change.
 
-**Current API version**: `macv1` (all current endpoints will be behind the `macv1/` directory)
+**Current API version**: `v1` (all current endpoints will of the form `mac/<endpoint>/v1`)
 
 **Do:** Remeber [best-practices](https://blog.dreamfactory.com/best-practices-for-naming-rest-api-endpoints/#:~:text=In%20general%2C%20URIs%20should%20be,.example.com%2FgetUsers.) when naming API endpoints.
 
@@ -10,7 +10,7 @@
 
 ## user
 
-**Endpoint URL**: `macv1/user`
+**Endpoint URL**: `mac/user/v1`
 ### GET
 
 **Payload**:
