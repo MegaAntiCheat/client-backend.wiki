@@ -23,6 +23,10 @@
 | Response #1 | integer | A example param description response    |
 -->
 
+### Terminology
+- verdicts: one of none/trusted/cheater/sus as set by user, but if masterbase reports convict then override the user setting in all scenarios
+- tags: entirely separate set of strings. used to display if user is for example a friend, a MAC admin, etc
+
 ***
 
 ## game (`GET`)
@@ -78,8 +82,10 @@ response = requests.get(f"{base}/mac/game/v1")
         "deaths": 0,
         //...
       },
-      "localVerdict": "Cheater",
-      "databaseVerdict": "Suspicious",
+      "tags": {
+        "local": ["Friend"],
+        "remote": ["MAC User", "Convicted", "Furry"],
+      },
     },
     {
       //....
@@ -87,8 +93,9 @@ response = requests.get(f"{base}/mac/game/v1")
   ],
   "map": "X",
   "ip": "X",
+  "hostname": "X",
   "maxPlayers": 32,
-  "players": 17,
+  "numPlayers": 17,
   "gamemode": {
     "matchmaking": false,
     "type": "Arena",
@@ -97,6 +104,11 @@ response = requests.get(f"{base}/mac/game/v1")
 }
 ```
 > Response contains server data, game details such as map, IP and gamemode, and a list of every player in the game (including self)
+
+> Possible remoteTag: "Recently Disconnected", "Joining", "Steam Friend", "Same regional DB", "Competitive Player", "MegaAntiCheat Admin"
+> Possible verdict: "none", "cheater", "sus", "trusted", "convict"
+
+***
 
 ## user (`GET`)
 Returns all relevant information that the backend has on the requested users.
@@ -177,6 +189,8 @@ response = requests.get(f"{base}/mac/user/v1", params=params)
 }
 ```
 > The response shall contain a `players` object for each player that was both provided in the payload, and found in the game. And an `errors` object for each player that the back-end could not return a `players` object for
+
+***
 
 ## user (`POST`)
 A post to the `user` endpoint can be used to update locally stored data on the given user. Most significant is the ability to update the local verdict on any number of given users.
