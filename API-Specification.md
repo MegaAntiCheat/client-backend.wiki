@@ -82,10 +82,7 @@ response = requests.get(f"{base}/mac/game/v1")
         "deaths": 0,
         //...
       },
-      "tags": {
-        "local": ["Friend"],
-        "remote": ["MAC User", "Convicted", "Furry"],
-      },
+      "tags": ["Friend", "Convicted", "MAC User"],
     },
     {
       //....
@@ -149,8 +146,8 @@ response = requests.get(f"{base}/mac/user/v1", params=params)
 | <player\>.name   | string | the in-game name of this player, which may or may not vary from the steam name ('personaname' a.k.a <player\>.steamInfo.accountName ) |
 | <player\>.steamInfo | object | an object containing all of the data returned from the steam API on this steam account. Some keys will be renamed. See [here](https://developer.valvesoftware.com/wiki/Steam_Web_API#Public_Data) for more details.|
 | <player\>.gameInfo  | object | an object containing all of the game data captured by the backend relevant to this player (i.e. team, score, ping) |
-| <player\>.localVerdict | string | the locally stored verdict/association flag of this user, as tagged by the player running this client. |
-| <player\>.databaseVerdict | string | the verdict/association flag of this user as tagged by the 'main' MAC database. |
+| <player\>.tags | list | The set of all tags collated from local, regional and remote, with consideration for tag precedence. |
+
 
 ### Example Response
 ```json
@@ -173,8 +170,7 @@ response = requests.get(f"{base}/mac/user/v1", params=params)
         "deaths": 0,
         //...
       },
-      "localVerdict": "Cheater",
-      "databaseVerdict": "Suspicious",
+      "tags": ["Friend", "Convicted", "MAC User"],
     },
     {
       "isSelf": false,
@@ -201,12 +197,12 @@ A post to the `user` endpoint can be used to update locally stored data on the g
 ### Request Form Data
 | Parameter | Type    |               Description               | Requirement Type |
 | :-------: | :-----: | :-------------------------------------: | :--------------: |
-| localVerdict  | object | an object containing an arbitrary number of key-value pairs of steamID64 and updated local-verdict. | Required         |
+| tag| object | an object containing an arbitrary number of key-value pairs of steamID64 and updated local tag ('local verdict'). | Required         |
 
 ### _Example Request_
 ```
 {
-  "localVerdict": {
+  "tag": {
     "76561198210264393": "Cheater",
     "76561198782264188": "Bot",
   }
@@ -217,7 +213,7 @@ A post to the `user` endpoint can be used to update locally stored data on the g
 import requests
 
 base = "..."
-params = {"localVerdict": {'76561198210264393': "Cheater", '76561198782264188': "Bot"}}
+params = {"tag": {'76561198210264393': "Cheater", '76561198782264188': "Bot"}}
 response = requests.post(f"{base}/mac/user/v1", params=params)
 ```
 > The `localVerdict` object may contain any number of `"<steamID64>": "verdict",` key-value pairs, to enable bulk updates of the local verdict.
