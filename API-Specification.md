@@ -36,6 +36,11 @@ _None_
 > No payload required. This endpoint should be hit every time the player joins a new lobby/game. To update a lobby, use `mac/user/v#` instead.
 
 ### _Example Request_
+```
+{
+}
+```
+**Code:**
 ```python
 import requests
 
@@ -108,6 +113,13 @@ Returns all relevant information that the backend has on the requested users.
 > One or both of the optional params may be specified.
 
 ### _Example Request_
+```
+{
+  "steamID64": ["abc", "xyz"],
+  "name": ["foo", "bar"],
+}
+```
+**Code:**
 ```python
 import requests
 
@@ -178,6 +190,15 @@ A post to the `user` endpoint can be used to update locally stored data on the g
 | localVerdict  | object | an object containing an arbitrary number of key-value pairs of steamID64 and updated local-verdict. | Required         |
 
 ### _Example Request_
+```
+{
+  "localVerdict": {
+    "76561198210264393": "Cheater",
+    "76561198782264188": "Bot",
+  }
+}
+```
+**Code:**
 ```python
 import requests
 
