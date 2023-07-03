@@ -102,8 +102,8 @@ response = requests.get(f"{base}/mac/game/v1")
 ```
 > Response contains server data, game details such as map, IP and gamemode, and a list of every player in the game (including self)
 
-> Possible remoteTag: "Recently Disconnected", "Joining", "Steam Friend", "Same regional DB", "Competitive Player", "MegaAntiCheat Admin"
-> Possible verdict: "none", "cheater", "sus", "trusted", "convict"
+> Possible tags: "Recently Disconnected", "Joining", "Steam Friend", "Same regional DB", "Competitive Player", "MegaAntiCheat Admin"
+> Possible verdicts: "none", "cheater", "sus", "trusted", "convict"
 
 ***
 
