@@ -55,7 +55,7 @@ response = requests.get(f"{base}/mac/game/v1")
 ### Response Parameters
 | Parameter   | Type    |               Description               |
 | :---------: | :-----: | :-------------------------------------: |
-| players     | list    | A list of all currently in-game player objects. (See `mac/user/v1` for info on player objects) |
+| players     | list    | A list of objects of all currently in-game players. (See `mac/user/v1` for info on player objects) |
 | map         | string  | The current game map |
 | ip          | string  | The current server IP as returned from `status`. |
 | maxPlayers  | integer | The max players allowed in the lobby (this may differ from the actual value) |
@@ -65,7 +65,7 @@ response = requests.get(f"{base}/mac/game/v1")
 ```json
 "server": {
   "players": [
-    "76561198210264393": {
+    {
       "isSelf": false,
       "name": "x",
       "steamInfo": {
@@ -153,7 +153,7 @@ response = requests.get(f"{base}/mac/user/v1", params=params)
 ```json
 {
   "players": [
-    "abc": {
+    {
       "isSelf": false,
       "name": "x",
       "steamInfo": {
