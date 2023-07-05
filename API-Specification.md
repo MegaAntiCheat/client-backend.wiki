@@ -29,6 +29,17 @@
 
 ***
 
+## Keys and Extensibility 
+
+MAC and its client(s) are designed to be as modular and extensible as possible. The intention is to not only be completely transparent with what we are offering, but also to allow others to create, build and modify things as necessary and to fit their purpose/niche. We know that we cannot create a single product that solves everyones problems, but we _can_ create an environment that allows everyone to solve their own or each others problems.
+
+To allow this modularity and extensibility to extend to the API specification, we namespace our JSON keys at the top level. We also highly recommend that custom back or front ends that implement additional JSON keys do the same.
+
+### Keys crucial for MAC
+
+JSON keys mandatory to the function of the base MAC client (both the front and backend) are considered 'crucial' keys. These will be mapped behind a `mac` top level key.
+
+
 ## game (`GET`)
 Returns the full game object, including server and lobby details, as well as all players currently in that server/lobby.
 
@@ -64,54 +75,53 @@ response = requests.get(f"{base}/mac/game/v1")
 ### Example Response
 ```json
 "server": {
-  "players": [
-    {
-      "isSelf": false,
-      "name": "x",
-      "steamInfo": {
-        "accountName": "x",
-        "pfp": "x",
-        "steamID": "x",
-        "vacBans": "x",
-        //...Any Other info you can find
+    "players": [
+      {
+        "isSelf": false,
+        "name": "x",
+        "steamInfo": {
+          "accountName": "x",
+          "pfp": "x",
+          "steamID": "x",
+          "vacBans": "x",
+          //...Any Other info you can find
+        },
+        "gameInfo": {
+          "team": "RED"
+          "ping": 64,
+          "kills": 0,
+          "deaths": 0,
+          //...
+        },
+        "tags": ["Friend", "Convicted", "MAC User"],
       },
-      "gameInfo": {
-        "team": "RED"
-        "ping": 64,
-        "kills": 0,
-        "deaths": 0,
-        //...
-      },
-      "tags": ["Friend", "Convicted", "MAC User"],
-    },
-    {
-      //....
+      {
+        //....
+      }
+    ],
+    "map": "X",
+    "ip": "X",
+    "hostname": "X",
+    "maxPlayers": 32,
+    "numPlayers": 17,
+    "gamemode": {
+      "matchmaking": false,
+      "type": "Arena",
+      "vanilla": false
     }
-  ],
-  "map": "X",
-  "ip": "X",
-  "hostname": "X",
-  "maxPlayers": 32,
-  "numPlayers": 17,
-  "gamemode": {
-    "matchmaking": false,
-    "type": "Arena",
-    "vanilla": false
-  }
 }
 ```
 > Response contains server data, game details such as map, IP and gamemode, and a list of every player in the game (including self)
-
 > Possible tags: "Recently Disconnected", "Joining", "Steam Friend", "Same regional DB", "Competitive Player", "MegaAntiCheat Admin"
 > Possible verdicts: "none", "cheater", "sus", "trusted", "convict"
 
 ***
 
-## user (`GET`)
+## user (`PUT`)
 Returns all relevant information that the backend has on the requested users.
 
 ### URL
-`GET mac/user/v1`
+`PUT mac/user/v1`
 
 ### Request Form Data
 | Parameter | Type    |               Description               | Requirement Type |
@@ -197,14 +207,23 @@ A post to the `user` endpoint can be used to update locally stored data on the g
 ### Request Form Data
 | Parameter | Type    |               Description               | Requirement Type |
 | :-------: | :-----: | :-------------------------------------: | :--------------: |
-| tag| object | an object containing an arbitrary number of key-value pairs of steamID64 and updated local tag ('local verdict'). | Required         |
+| <steamID64> | object | an object keyed by a users steamID64, containing an arbitrary number of namespaced key-value pairs of user persistent data to update. | Required |
 
 ### _Example Request_
 ```
 {
-  "tag": {
-    "76561198210264393": "Cheater",
-    "76561198782264188": "Bot",
+  "76561198210264393": {
+    "mac": {
+      "tag": ["Suspicious"],
+    },
+    "anotherNamespace": {
+      "customKey": "some custom value",
+    }
+  },
+  "76561198782264188": {
+    "mac": {
+      "tag": ["Suspicious"],
+    },
   }
 }
 ```
@@ -263,7 +282,12 @@ Data spec TBC, then this will be updated.
 ### Example Response
 ```json
 {
-  "keyNameTBA": {}
+  "mac": {
+    "keyNameTBA": {}
+  },
+  "anotherNamespace": {
+    "keyNameTBA": {},
+  }
 }
 ```
 > The response shall be an object containing a set of key-value pairs where the key is the name of the stored user pref, and the value is whatever type is stored under that key (can be literal, string, object or list)
@@ -284,8 +308,13 @@ A post to `pref` is to update user preferences and settings as interacted with v
 ### _Example Request_
 ```
 {
-  "autokick_enabled": True,
-  "autokick_interbal": 60, 
+  "mac": {
+    "autokick_enabled": True,
+    "autokick_interbal": 60, 
+  },
+  "anotherNamespace": {
+    "xyz": { ... }
+  },
 }
 ```
 **Code:**
@@ -307,10 +336,14 @@ response = requests.post(f"{base}/mac/pref/v1", params)
 ```json
 {
   "changes": {
-    "autokick_enabled": True
+    "mac": {
+      "autokick_enabled": True 
+    }
   }
   "errors": {
-    "autokick_interbal": "A key of that name does not exist."
+    "anotherNamespace": {
+      "autokick_interbal": "A key of that name does not exist."
+    }
   }
 }
 ```
