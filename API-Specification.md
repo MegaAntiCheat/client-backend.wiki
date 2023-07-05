@@ -231,3 +231,87 @@ response = requests.post(f"{base}/mac/user/v1", params=params)
 ```
 > The response shall contain an errors object that would detail any errors encountered whilst trying to update the specified players stored data.
 
+## pref (`GET`)
+Returns the full list of locally stored user preferences concern the client (both front-end and back)
+
+### URL
+`GET mac/pref/v1`
+
+### Request Form Data
+_None_
+
+### _Example Request_
+```
+{
+}
+```
+**Code:**
+```python
+import requests
+
+base = "..."
+response = requests.get(f"{base}/mac/pref/v1")
+```
+
+### Response Parameters
+| Parameter   | Type    |               Description               |
+| :---------: | :-----: | :-------------------------------------: |
+| keyNameTBA  | object  | A dummy param for the response payload meant to imitate the preference key name and associated value/object |
+
+Data spec TBC, then this will be updated.
+
+### Example Response
+```json
+{
+  "keyNameTBA": {}
+}
+```
+> The response shall be an object containing a set of key-value pairs where the key is the name of the stored user pref, and the value is whatever type is stored under that key (can be literal, string, object or list)
+
+## pref (`POST`)
+A post to `pref` is to update user preferences and settings as interacted with via the front-end client. 
+
+### URL
+`POST mac/pref/v1`
+
+### Request Form Data
+| Parameter | Type    |               Description               | Requirement Type |
+| :-------: | :-----: | :-------------------------------------: | :--------------: |
+| keyNameTBA | object | an object containing the updated value of the given user preference key name. | Optional |
+
+> Any number of keys may be specified in the params.
+
+### _Example Request_
+```
+{
+  "autokick_enabled": True,
+  "autokick_interbal": 60, 
+}
+```
+**Code:**
+```python
+import requests
+
+base = "..."
+params = {"autokick_enabled": True, "autokick_interbal": 60}
+response = requests.post(f"{base}/mac/pref/v1", params)
+```
+
+### Response Parameters
+| Parameter   | Type    |               Description               |
+| :---------: | :-----: | :-------------------------------------: |
+| changes  | object  | An object containing the key-value pairs of keys that were changed, and the value of what they now represent |
+| errors   | object  | An object containing all of the keys that could not be changed, and the reason why |
+
+### Example Response
+```json
+{
+  "changes": {
+    "autokick_enabled": True
+  }
+  "errors": {
+    "autokick_interbal": "A key of that name does not exist."
+  }
+}
+```
+
