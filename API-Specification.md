@@ -74,41 +74,43 @@ response = requests.get(f"{base}/mac/game/v1")
 
 ### Example Response
 ```json
-"server": {
-    "players": [
-      {
-        "isSelf": false,
-        "name": "x",
-        "steamInfo": {
-          "accountName": "x",
-          "pfp": "x",
-          "steamID": "x",
-          "vacBans": "x",
-          //...Any Other info you can find
-        },
-        "gameInfo": {
-          "team": "RED"
-          "ping": 64,
-          "kills": 0,
-          "deaths": 0,
-          //...
-        },
-        "tags": ["Friend", "Convicted", "MAC User"],
+{
+  "players": [
+    {
+      "isSelf": false,
+      "name": "x",
+      "steamInfo": {
+        "accountName": "x",
+        "pfp": "x",
+        "steamID": "x",
+        "vacBans": "x",
+        "isFriend": true,
+        //...Any Other info you can find
       },
-      {
-        //....
-      }
-    ],
-    "map": "X",
-    "ip": "X",
-    "hostname": "X",
-    "maxPlayers": 32,
-    "numPlayers": 17,
-    "gamemode": {
-      "matchmaking": false,
-      "type": "Arena",
-      "vanilla": false
+      "gameInfo": {
+        "team": "RED"
+        "ping": 64,
+        "kills": 0,
+        "deaths": 0,
+        //...
+      },
+      "customData": { /* Store your own json here! */ },
+      "tags": ["Convicted", "MAC Admin"]
+    },
+    {
+      //....
     }
+  ],
+  "map": "X",
+  "ip": "X",
+  "hostname": "X",
+  "maxPlayers": 32,
+  "numPlayers": 17,
+  "gamemode": {
+    "matchmaking": false,
+    "type": "Arena",
+    "vanilla": false
+  }
 }
 ```
 > Response contains server data, game details such as map, IP and gamemode, and a list of every player in the game (including self)
@@ -117,34 +119,26 @@ response = requests.get(f"{base}/mac/game/v1")
 
 ***
 
-## user (`PUT`)
-Returns all relevant information that the backend has on the requested users.
+## user (`GET`)
+Returns all relevant information that the backend has on the requested user.
+
+This behaves as a one-request-per-user endpoint. The user you want data on should be post-fixed to the targetted endpoint.
 
 ### URL
-`PUT mac/user/v1`
+`GET mac/user/v1/<steamID64>`
 
 ### Request Form Data
-| Parameter | Type    |               Description               | Requirement Type |
-| :-------: | :-----: | :-------------------------------------: | :--------------: |
-| steamID64 | list    | A list of steamID64's to retrieve data on | Optional |
-| name      | list    | A list of in-game names to retrieve data on | Optional |
-
-> One or both of the optional params may be specified.
+_None_
 
 ### _Example Request_
-```
-{
-  "steamID64": ["abc", "xyz"],
-  "name": ["foo", "bar"],
-}
-```
+_None_
 **Code:**
 ```python
 import requests
 
 base = "..."
-params = {"steamID64": ['76561198210264393']}
-response = requests.get(f"{base}/mac/user/v1", params=params)
+steam_id = "...."
+response = requests.get(f"{base}/mac/user/v1/{steam_id}")
 ```
 
 ### Response Parameters
@@ -162,36 +156,24 @@ response = requests.get(f"{base}/mac/user/v1", params=params)
 ### Example Response
 ```json
 {
-  "players": [
-    {
-      "isSelf": false,
-      "name": "x",
-      "steamInfo": {
-        "accountName": "x",
-        "pfp": "x",
-        "steamID": "x",
-        "vacBans": "x",
-        //...Any Other info you can find
-      },
-      "gameInfo": {
-        "team": "RED"
-        "ping": 64,
-        "kills": 0,
-        "deaths": 0,
-        //...
-      },
-      "tags": ["Friend", "Convicted", "MAC User"],
-    },
-    {
-      "isSelf": false,
-      "name": "foo",
-      //....
-    }
-  ],
-  "errors": {
-    "xyz": "Player not found in game.",
-    "bar": "Player not found in game."
+  "isSelf": false,
+  "name": "x",
+  "steamInfo": {
+    "accountName": "x",
+    "pfp": "x",
+    "steamID": "x",
+    "vacBans": "x",
+    //...Any Other info you can find
   },
+  "gameInfo": {
+    "team": "RED"
+    "ping": 64,
+    "kills": 0,
+    "deaths": 0,
+    //...
+  },
+  "customData": { /* Store your own json here! */ },
+  "tags": ["Convicted", "MAC User"]
 }
 ```
 > The response shall contain a `players` object for each player that was both provided in the payload, and found in the game. And an `errors` object for each player that the back-end could not return a `players` object for
@@ -213,17 +195,12 @@ A post to the `user` endpoint can be used to update locally stored data on the g
 ```
 {
   "76561198210264393": {
-    "mac": {
-      "tag": ["Suspicious"],
-    },
-    "anotherNamespace": {
-      "customKey": "some custom value",
-    }
+      "tags": ["Suspicious"],
+      "customData": { /* your custom json here! */ }
   },
   "76561198782264188": {
-    "mac": {
-      "tag": ["Suspicious"],
-    },
+    "tags": ["Suspicious"],
+    "customData": { /* your custom json here! */ }
   }
 }
 ```
@@ -232,7 +209,16 @@ A post to the `user` endpoint can be used to update locally stored data on the g
 import requests
 
 base = "..."
-params = {"tag": {'76561198210264393': "Cheater", '76561198782264188': "Bot"}}
+params = {
+  "76561198210264393": {
+      "tags": ["Suspicious"],
+      "customData": { /* your custom json here! */ }
+  },
+  "76561198782264188": {
+    "tags": ["Suspicious"],
+    "customData": { /* your custom json here! */ }
+  }
+}
 response = requests.post(f"{base}/mac/user/v1", params=params)
 ```
 > The `localVerdict` object may contain any number of `"<steamID64>": "verdict",` key-value pairs, to enable bulk updates of the local verdict.
@@ -275,22 +261,23 @@ response = requests.get(f"{base}/mac/pref/v1")
 ### Response Parameters
 | Parameter   | Type    |               Description               |
 | :---------: | :-----: | :-------------------------------------: |
-| keyNameTBA  | object  | A dummy param for the response payload meant to imitate the preference key name and associated value/object |
+| internal    | object  | an object containing all internal prefs created and handled by the MAC official backend |
+| external    | object  | an object containing all custom/non-mac defined user preferences |
 
 Data spec TBC, then this will be updated.
 
 ### Example Response
 ```json
 {
-  "mac": {
+  "internal": {
     "keyNameTBA": {}
   },
-  "anotherNamespace": {
+  "external": {
     "keyNameTBA": {},
   }
 }
 ```
-> The response shall be an object containing a set of key-value pairs where the key is the name of the stored user pref, and the value is whatever type is stored under that key (can be literal, string, object or list)
+> The response shall be an object containing a set of key-value pairs where the key is the name of the stored user pref, and the value is whatever type is stored under that key (can be literal, string, object or list). These will be distinguised by internal values and external values.
 
 ## pref (`POST`)
 A post to `pref` is to update user preferences and settings as interacted with via the front-end client. 
@@ -301,19 +288,20 @@ A post to `pref` is to update user preferences and settings as interacted with v
 ### Request Form Data
 | Parameter | Type    |               Description               | Requirement Type |
 | :-------: | :-----: | :-------------------------------------: | :--------------: |
-| keyNameTBA | object | an object containing the updated value of the given user preference key name. | Optional |
+| internal  | object  | an object containing the updated value(s) of the given internal user preference key name(s). | Optional |
+| external  | object  | an object containing the updated value(s) of the given external user preference key name(s). | Optional |
 
 > Any number of keys may be specified in the params.
 
 ### _Example Request_
 ```
 {
-  "mac": {
+  "internal": {
     "autokick_enabled": True,
     "autokick_interbal": 60, 
   },
-  "anotherNamespace": {
-    "xyz": { ... }
+  "external": {
+    "xyz": "foo bar",
   },
 }
 ```
@@ -322,7 +310,7 @@ A post to `pref` is to update user preferences and settings as interacted with v
 import requests
 
 base = "..."
-params = {"autokick_enabled": True, "autokick_interbal": 60}
+params = {"internal": {"autokick_enabled": True}, "external": {"autokick_interbal": 60}}
 response = requests.post(f"{base}/mac/pref/v1", params)
 ```
 
@@ -336,14 +324,16 @@ response = requests.post(f"{base}/mac/pref/v1", params)
 ```json
 {
   "changes": {
-    "mac": {
+    "internal": {
       "autokick_enabled": True 
-    }
+    },
+    "external": {
+      "xyz": "foo bar"
+    },
   }
   "errors": {
-    "anotherNamespace": {
-      "autokick_interbal": "A key of that name does not exist."
-    }
+    /* errors will only ever concern internal prefs as we don't track existance of external prefs */
+    "autokick_interbal": "A key of that name does not exist."
   }
 }
 ```
