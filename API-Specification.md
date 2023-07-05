@@ -29,17 +29,6 @@
 
 ***
 
-## Keys and Extensibility 
-
-MAC and its client(s) are designed to be as modular and extensible as possible. The intention is to not only be completely transparent with what we are offering, but also to allow others to create, build and modify things as necessary and to fit their purpose/niche. We know that we cannot create a single product that solves everyones problems, but we _can_ create an environment that allows everyone to solve their own or each others problems.
-
-To allow this modularity and extensibility to extend to the API specification, we namespace our JSON keys at the top level. We also highly recommend that custom back or front ends that implement additional JSON keys do the same.
-
-### Keys crucial for MAC
-
-JSON keys mandatory to the function of the base MAC client (both the front and backend) are considered 'crucial' keys. These will be mapped behind a `mac` top level key.
-
-
 ## game (`GET`)
 Returns the full game object, including server and lobby details, as well as all players currently in that server/lobby.
 
