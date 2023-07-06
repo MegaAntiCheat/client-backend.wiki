@@ -328,8 +328,8 @@ response = requests.post(f"{base}/mac/pref/v1", params)
 }
 ```
 
-## events/vote (`GET`)
-The client opens a get request to this endpoint, which returns an event payload whenever a vote event occurs (i.e. vote_started, vote_cast, vote_succeeded, vote_failed). This endpoint opens a HTTP event stream type, which means the backend does not close the connection to the front end, even after a response is returned. This is because the same endpoint hit is used to stream all events back to the front end.
+## events(`GET`)
+The client opens a get request to this endpoint, which returns an event payload whenever an event occurs (i.e. vote_started, vote_update, vote_ended, lobby_joined, lobby_left). This endpoint opens a HTTP event stream type, which means the backend does not close the connection to the front end, even after a response is returned. This is because the same endpoint hit is used to stream all events back to the front end.
 
 ### URL
 `GET mac/events/v1`
