@@ -27,6 +27,16 @@
 - verdicts: one of none/trusted/cheater/sus as set by user, but if masterbase reports convict then override the user setting in all scenarios
 - tags: entirely separate set of strings. used to display if user is for example a friend, a MAC admin, etc
 
+### Steam API Key Renaming
+- 'personaname' gets renamed to 'name'
+- 'avatarfull' gets renamed to 'pfp'
+- 'avatar' gets removed
+- 'avatarmedium' gets removed
+
+### Player JSON Object Constraints
+- `steamInfo` may be NULL if player steam data hasn't been pulled yet
+- `customData` will never be NULL, just empty if no `customData` present
+
 ***
 
 ## game (`GET`)
@@ -139,7 +149,7 @@ response = requests.get(f"{base}/mac/user/v1/{steam_id}")
 | <player\>.isSelf | bool | If this player object represents the player currently running this client. |
 | <player\>.name   | string | the in-game name of this player, which may or may not vary from the steam name ('personaname' a.k.a <player\>.steamInfo.accountName ) |
 | <player\>.steamID64 | string | the players steamID64 |
-| <player\>.steamInfo | object | an object containing all of the data returned from the steam API on this steam account. Some keys will be renamed. See [here](https://developer.valvesoftware.com/wiki/Steam_Web_API#Public_Data) for more details.|
+| <player\>.steamInfo | object OR NULL | an object containing all of the data returned from the steam API on this steam account. Some keys will be renamed (see top of page for info). See [here](https://developer.valvesoftware.com/wiki/Steam_Web_API#Public_Data) for more details. NOTE: This key may be NULL if player data not returned. |
 | <player\>.gameInfo  | object | an object containing all of the game data captured by the backend relevant to this player (i.e. team, score, ping) |
 | <player\>.tags | list | The set of all tags collated from local, regional and remote, with consideration for tag precedence. |
 
