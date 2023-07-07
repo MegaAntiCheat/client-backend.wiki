@@ -77,7 +77,7 @@ response = requests.get(f"{base}/mac/game/v1")
         //...Any Other info you can find
       },
       "gameInfo": {
-        "team": "RED"
+        "team": 3,  // team is an int 0,1,2,3
         "ping": 64,
         "kills": 0,
         "deaths": 0,
@@ -157,7 +157,7 @@ response = requests.get(f"{base}/mac/user/v1/{steam_id}")
     //...Any Other info you can find
   },
   "gameInfo": {
-    "team": "RED"
+    "team": 3,  // team is an int 0,1,2,3
     "ping": 64,
     "kills": 0,
     "deaths": 0,
