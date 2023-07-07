@@ -68,10 +68,10 @@ response = requests.get(f"{base}/mac/game/v1")
     {
       "isSelf": false,
       "name": "x",
+      "steamID64": "x",
       "steamInfo": {
         "accountName": "x",
         "pfp": "x",
-        "steamID": "x",
         "vacBans": "x",
         "isFriend": true,
         //...Any Other info you can find
@@ -137,6 +137,7 @@ response = requests.get(f"{base}/mac/user/v1/{steam_id}")
 | errors | object | An object containing a key-value pair for each steamID64 or name that the backend failed to find data on, and the reason. |
 | <player\>.isSelf | bool | If this player object represents the player currently running this client. |
 | <player\>.name   | string | the in-game name of this player, which may or may not vary from the steam name ('personaname' a.k.a <player\>.steamInfo.accountName ) |
+| <player\>.steamID64 | string | the players steamID64 |
 | <player\>.steamInfo | object | an object containing all of the data returned from the steam API on this steam account. Some keys will be renamed. See [here](https://developer.valvesoftware.com/wiki/Steam_Web_API#Public_Data) for more details.|
 | <player\>.gameInfo  | object | an object containing all of the game data captured by the backend relevant to this player (i.e. team, score, ping) |
 | <player\>.tags | list | The set of all tags collated from local, regional and remote, with consideration for tag precedence. |
@@ -147,10 +148,10 @@ response = requests.get(f"{base}/mac/user/v1/{steam_id}")
 {
   "isSelf": false,
   "name": "x",
+  "steamID64": "x",
   "steamInfo": {
     "accountName": "x",
     "pfp": "x",
-    "steamID": "x",
     "vacBans": "x",
     "isFriend": True,
     //...Any Other info you can find
