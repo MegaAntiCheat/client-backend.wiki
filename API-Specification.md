@@ -72,6 +72,7 @@ response = requests.get(f"{base}/mac/game/v1")
       "steamInfo": {
         "accountName": "x",
         "pfp": "x",
+        "pfphash": "x",
         "vacBans": "x",
         "isFriend": true,
         //...Any Other info you can find
@@ -152,6 +153,7 @@ response = requests.get(f"{base}/mac/user/v1/{steam_id}")
   "steamInfo": {
     "accountName": "x",
     "pfp": "x",
+    "pfphash": "x",
     "vacBans": "x",
     "isFriend": True,
     //...Any Other info you can find
