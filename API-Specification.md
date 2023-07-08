@@ -122,10 +122,8 @@ response = requests.get(f"{base}/mac/game/v1")
 ## user (`GET`)
 Returns all relevant information that the backend has on the requested user.
 
-This behaves as a one-request-per-user endpoint. The user you want data on should be post-fixed to the targetted endpoint.
-
 ### URL
-`GET mac/user/v1/<steamID64>`
+`GET mac/user/v1?user=<steamID64>`
 
 ### Request Form Data
 _None_
@@ -138,7 +136,7 @@ import requests
 
 base = "..."
 steam_id = "...."
-response = requests.get(f"{base}/mac/user/v1/{steam_id}")
+response = requests.get(f"{base}/mac/user/v1?user={steam_id}")
 ```
 
 ### Response Parameters
@@ -184,10 +182,80 @@ response = requests.get(f"{base}/mac/user/v1/{steam_id}")
 ***
 
 ## user (`POST`)
-A post to the `user` endpoint can be used to update locally stored data on the given user. Most significant is the ability to update the local verdict on any number of given users.
+Returns all relevant information that the backend has on provided list of users.
 
 ### URL
 `POST mac/user/v1`
+
+### Request Form Data
+| Parameter | Type    |               Description               | Requirement Type |
+| :-------: | :-----: | :-------------------------------------: | :--------------: |
+| users     | list    | A list of steamID64s to return data on. | Required         |
+
+### _Example Request_
+```json
+{
+  "users": [123456789, 1235463235, 892357]
+}
+```
+
+**Code:**
+```python
+import requests
+
+params = {"users": [123456789, 1235463235, 892357]}
+
+base = "..."
+response = requests.post(f"{base}/mac/user/v1/", params=params )
+```
+
+### Response Parameters
+| Parameter   | Type    |               Description               |
+| :---------: | :-----: | :-------------------------------------: |
+| players | list | A list of player objects, containing the intersection of the set of players requested and the set of players in the game. |
+| errors | object | An object containing a key-value pair for each steamID64 or name that the backend failed to find data on, and the reason. |
+| <player\>.isSelf | bool | If this player object represents the player currently running this client. |
+| <player\>.name   | string | the in-game name of this player, which may or may not vary from the steam name ('personaname' a.k.a <player\>.steamInfo.accountName ) |
+| <player\>.steamID64 | string | the players steamID64 |
+| <player\>.steamInfo | object OR NULL | an object containing all of the data returned from the steam API on this steam account. Some keys will be renamed (see top of page for info). See [here](https://developer.valvesoftware.com/wiki/Steam_Web_API#Public_Data) for more details. NOTE: This key may be NULL if player data not returned. |
+| <player\>.gameInfo  | object | an object containing all of the game data captured by the backend relevant to this player (i.e. team, score, ping) |
+| <player\>.tags | list | The set of all tags collated from local, regional and remote, with consideration for tag precedence. |
+
+
+### Example Response
+```json
+{
+  "isSelf": false,
+  "name": "x",
+  "steamID64": "x",
+  "steamInfo": {
+    "accountName": "x",
+    "pfp": "x",
+    "pfphash": "x",
+    "vacBans": "x",
+    "isFriend": True,
+    //...Any Other info you can find
+  },
+  "gameInfo": {
+    "team": 3,  // team is an int 0,1,2,3
+    "ping": 64,
+    "kills": 0,
+    "deaths": 0,
+    //...
+  },
+  "customData": { /* Store your own json here! */ },
+  "tags": ["Convicted", "MAC User"]
+}
+```
+> The response shall contain a `players` object for each player that was both provided in the payload, and found in the game. And an `errors` object for each player that the back-end could not return a `players` object for
+
+***
+
+## user (`PUT`)
+A put to the `user` endpoint can be used to update locally stored data on the given user. Most significant is the ability to update the local verdict on any number of given users.
+
+### URL
+`PUT mac/user/v1`
 
 ### Request Form Data
 | Parameter | Type    |               Description               | Requirement Type |
@@ -222,7 +290,7 @@ params = {
     "customData": { /* your custom json here! */ }
   }
 }
-response = requests.post(f"{base}/mac/user/v1", params=params)
+response = requests.put(f"{base}/mac/user/v1", params=params)
 ```
 > The `localVerdict` object may contain any number of `"<steamID64>": "verdict",` key-value pairs, to enable bulk updates of the local verdict.
 
