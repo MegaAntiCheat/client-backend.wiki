@@ -118,7 +118,7 @@ response = requests.get(f"{base}/mac/game/v1")
 > Possible verdicts: "none", "cheater", "sus", "trusted", "convict"
 
 ***
-
+<!--
 ## user (`GET`)
 Returns all relevant information that the backend has on the requested user.
 
@@ -180,7 +180,7 @@ response = requests.get(f"{base}/mac/user/v1?user={steam_id}")
 > The response shall contain a `players` object for each player that was both provided in the payload, and found in the game. And an `errors` object for each player that the back-end could not return a `players` object for
 
 ***
-
+-->
 ## user (`POST`)
 Returns all relevant information that the backend has on provided list of users.
 
