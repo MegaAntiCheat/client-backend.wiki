@@ -409,7 +409,9 @@ response = requests.post(f"{base}/mac/pref/v1", params)
 }
 ```
 
-## events(`GET`)
+***
+
+## events (`GET`)
 The client opens a get request to this endpoint, which returns an event payload whenever an event occurs (i.e. vote_started, vote_update, vote_ended, lobby_joined, lobby_left). This endpoint opens a HTTP event stream type, which means the backend does not close the connection to the front end, even after a response is returned. This is because the same endpoint hit is used to stream all events back to the front end.
 
 ### URL
@@ -436,3 +438,18 @@ List of all `mac` namespaced events:
   "data" : { /* event data goes here, such as "yes_votes": 7, "no_votes": 3, etc... */ },
 }
 ```
+
+***
+
+## history (`GET`)
+Returns a list of all the recent players the local client has interacted with, up to the last 100 players. Accepts `from=` and `to=` params to query for data within a specific range.
+
+### URL
+`GET mac/history/v1`
+
+`GET mac/history/v1?from=xyz&to=abc`
+
+### Response Parameters
+| Parameter   | Type    |               Description               |
+| :---------: | :-----: | :-------------------------------------: |
+| players     | list    | A list of player objects, in order of most recently encountered to oldest. |
