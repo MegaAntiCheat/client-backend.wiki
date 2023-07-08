@@ -225,26 +225,35 @@ response = requests.post(f"{base}/mac/user/v1/", params=params )
 ### Example Response
 ```json
 {
-  "isSelf": false,
-  "name": "x",
-  "steamID64": "x",
-  "steamInfo": {
-    "accountName": "x",
-    "pfp": "x",
-    "pfphash": "x",
-    "vacBans": "x",
-    "isFriend": True,
-    //...Any Other info you can find
-  },
-  "gameInfo": {
-    "team": 3,  // team is an int 0,1,2,3
-    "ping": 64,
-    "kills": 0,
-    "deaths": 0,
-    //...
-  },
-  "customData": { /* Store your own json here! */ },
-  "tags": ["Convicted", "MAC User"]
+  "players": [
+    {
+      "isSelf": false,
+      "name": "x",
+      "steamID64": "x",
+      "steamInfo": {
+        "accountName": "x",
+        "pfp": "x",
+        "pfphash": "x",
+        "vacBans": "x",
+        "isFriend": true,
+        "loccountrycode": "AU",
+        "timecreated": 9572357
+        // ... Any Other info you can find
+      },
+      "gameInfo": {
+        "team": 3,  // team is an int 0,1,2,3
+        "ping": 64,
+        "kills": 0,
+        "deaths": 0,
+        // ...
+      },
+      "customData": { /* Store your own json here! */ },
+      "tags": ["Convicted", "MAC User"]
+    },
+    {
+      // ...
+    }
+  ]
 }
 ```
 > The response shall contain a `players` object for each player that was both provided in the payload, and found in the game. And an `errors` object for each player that the back-end could not return a `players` object for
