@@ -95,6 +95,8 @@ response = requests.get(f"{base}/mac/game/v1")
         //...
       },
       "customData": { /* Store your own json here! */ },
+      "localVerdict": "suspicious",
+      "convicted": false,
       "tags": ["Convicted", "MAC Admin"]
     },
     {
@@ -174,6 +176,8 @@ response = requests.get(f"{base}/mac/user/v1?user={steam_id}")
     //...
   },
   "customData": { /* Store your own json here! */ },
+  "localVerdict": "suspicious",
+  "convicted": false,
   "tags": ["Convicted", "MAC User"]
 }
 ```
@@ -249,6 +253,8 @@ response = requests.post(f"{base}/mac/user/v1/", params=params )
       },
       "customData": { /* Store your own json here! */ },
       "tags": ["Convicted", "MAC User"]
+      "localVerdict": "suspicious",
+      "convicted": false,
     },
     {
       // ...
@@ -275,12 +281,12 @@ A put to the `user` endpoint can be used to update locally stored data on the gi
 ```
 {
   "76561198210264393": {
-      "tags": ["Suspicious"],
+      "localVerdict": "Suspicious",
       "customData": { /* your custom json here! */ }
   },
   "76561198782264188": {
-    "tags": ["Suspicious"],
-    "customData": { /* your custom json here! */ }
+      "localVerdict": "Suspicious",
+      "customData": { /* your custom json here! */ }
   }
 }
 ```
@@ -291,12 +297,12 @@ import requests
 base = "..."
 params = {
   "76561198210264393": {
-      "tags": ["Suspicious"],
+      "localVerdict": "Suspicious",
       "customData": { /* your custom json here! */ }
   },
   "76561198782264188": {
-    "tags": ["Suspicious"],
-    "customData": { /* your custom json here! */ }
+      "localVerdict": "Suspicious,
+      "customData": { /* your custom json here! */ }
   }
 }
 response = requests.put(f"{base}/mac/user/v1", params=params)
