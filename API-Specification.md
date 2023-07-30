@@ -356,10 +356,12 @@ Data spec TBC, then this will be updated.
 ```json
 {
   "internal": {
-    "keyNameTBA": {}
+    "tf2Directory": ".../Team Fortress 2",
+    "rconPassword": "password",
+    "steamApiKey": "API_KEY_HERE"
   },
   "external": {
-    "keyNameTBA": {},
+    "customPreference": {...}
   }
 }
 ```
@@ -383,12 +385,13 @@ A post to `pref` is to update user preferences and settings as interacted with v
 ```
 {
   "internal": {
-    "autokick_enabled": True,
-    "autokick_interbal": 60, 
+    "tf2Directory": ".../Team Fortress 2",
+    "rconPassword": "password",
+    "steamApiKey": "API_KEY_HERE"
   },
   "external": {
-    "xyz": "foo bar",
-  },
+    "customPreference": {...}
+  }
 }
 ```
 **Code:**
