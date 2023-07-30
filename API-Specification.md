@@ -367,11 +367,11 @@ Data spec TBC, then this will be updated.
 ```
 > The response shall be an object containing a set of key-value pairs where the key is the name of the stored user pref, and the value is whatever type is stored under that key (can be literal, string, object or list). These will be distinguised by internal values and external values.
 
-## pref (`POST`)
+## pref (`PUT`)
 A post to `pref` is to update user preferences and settings as interacted with via the front-end client. 
 
 ### URL
-`POST mac/pref/v1`
+`PUT mac/pref/v1`
 
 ### Request Form Data
 | Parameter | Type    |               Description               | Requirement Type |
@@ -382,7 +382,7 @@ A post to `pref` is to update user preferences and settings as interacted with v
 > Any number of keys may be specified in the params.
 
 ### _Example Request_
-```
+```json
 {
   "internal": {
     "tf2Directory": ".../Team Fortress 2",
