@@ -471,3 +471,30 @@ Returns a list of all the recent players the local client has interacted with, u
 | Parameter   | Type    |               Description               |
 | :---------: | :-----: | :-------------------------------------: |
 | players     | list    | A list of player objects, in order of most recently encountered to oldest. |
+
+
+
+## commands (`POST`)
+The frontend can `POST` a list of commands to the backend to execute in the in-game console. A number of commands have dedicated structures for convenience (documented in the example), otherwise a `custom` object can be provided to execute any arbitrary console command.
+
+### URL
+`POST mac/commands/v1`
+
+### Request Form Data
+| Parameter | Type    |               Description               | Requirement Type |
+| :-------: | :-----: | :-------------------------------------: | :--------------: |
+| commands  | list    | A list containing 0 or more commands to be executed in the in-game console. | Required |
+| player    | string  | The `userid` of the player to call a votekick on. This is separate to their `steamid` and is stored in the `gameInfo` field of the player. | Required (for a kick command) |
+| reason    | string  | The reason reported for calling a votekick. Can be any of "none", "idle", "cheating" or "scamming". Defaults to "none" if the field is not provided. | Optional |
+
+### _Example Request_
+```json
+{
+  "commands" : [
+      { "say" : "Message!" },
+      { "sayTeam" : "Team message!" },
+      { "kick" : { "player" : "<gameInfo.userid>", "reason": "cheating" } },
+      { "custom" : "<Insert command here>" },
+    ]
+}
+```
