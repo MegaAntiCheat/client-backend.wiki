@@ -517,9 +517,9 @@ Returns the list of PlayerRecords stored on disk
 {
   "records" : {
     "path": "/path/to/file/...",
-    "<steam id>": {"steamid": "<steam id>", "customdata": {}, "verdict": "<Verdict Enum>"},
+    "<steam id>": {"customdata": {}, "verdict": "<Verdict Enum>"},
     ...
-    "<steam id>": {"steamid": "<steam id>", "customdata": {}, "verdict": "<Verdict Enum>"},
+    "<steam id>": {"customdata": {}, "verdict": "<Verdict Enum>"},
   }
 }
 ```
