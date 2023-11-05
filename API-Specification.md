@@ -472,7 +472,7 @@ Returns a list of all the recent players the local client has interacted with, u
 | :---------: | :-----: | :-------------------------------------: |
 | players     | list    | A list of player objects, in order of most recently encountered to oldest. |
 
-
+***
 
 ## commands (`POST`)
 The frontend can `POST` a list of commands to the backend to execute in the in-game console. A number of commands have dedicated structures for convenience (documented in the example), otherwise a `custom` object can be provided to execute any arbitrary console command.
@@ -496,5 +496,30 @@ The frontend can `POST` a list of commands to the backend to execute in the in-g
       { "kick" : { "player" : "<gameInfo.userid>", "reason": "cheating" } },
       { "custom" : "<Insert command here>" },
     ]
+}
+```
+
+***
+
+## PlayerList (`GET`)
+Returns the list of PlayerRecords stored on disk
+
+### URL
+`GET mac/playerlist/v1`
+
+### Response Parameters
+| Parameter   | Type    |               Description               |
+| :---------: | :-----: | :-------------------------------------: |
+| records     | list    | A list of PlayerRecord objects, as specified on disk. |
+
+### _Example Response_
+```json
+{
+  "records" : {
+    "path": "/path/to/file/...",
+    "<steam id>": {"steamid": "<steam id>", "customdata": {}, "verdict": "<Verdict Enum>"}
+    ...
+    "<steam id>": {"steamid": "<steam id>", "customdata": {}, "verdict": "<Verdict Enum>"}
+  }
 }
 ```
