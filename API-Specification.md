@@ -523,3 +523,27 @@ Returns the list of PlayerRecords stored on disk
   }
 }
 ```
+
+***
+
+## SMCommand (`POST`)
+Returns the list of PlayerRecords stored on disk
+
+### URL
+`POST mac/smcommand/v1`
+
+### Response Parameters
+| Parameter   | Type    |               Description               |
+| :---------: | :-----: | :-------------------------------------: |
+| command     | str     | The command to invoke, one of: [un]ban, kick, [un]gag, [un]mute, [un]silence, slay |
+| target      | str     | The SteamID64 of the player target of the command |
+| additional_arguments | str[] | A list of additional arguments to provide to the command, in order |
+
+### _Example Payload_
+```json
+{
+  "command": "ban",
+  "target": "76561198210264393",
+  "additional_arguments": ["0", "cheating"],
+}
+```
