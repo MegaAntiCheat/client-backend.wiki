@@ -483,9 +483,33 @@ The frontend can `POST` a list of commands to the backend to execute in the in-g
 ### Request Form Data
 | Parameter | Type    |               Description               | Requirement Type |
 | :-------: | :-----: | :-------------------------------------: | :--------------: |
-| commands  | list    | A list containing 0 or more commands to be executed in the in-game console. | Required |
-| player    | string  | The `userid` of the player to call a votekick on. This is separate to their `steamid` and is stored in the `gameInfo` field of the player. | Required (for a kick command) |
-| reason    | string  | The reason reported for calling a votekick. Can be any of "none", "idle", "cheating" or "scamming". Defaults to "none" if the field is not provided. | Optional |
+| commands  | object[] | A list containing 0 or more commands to be executed in the in-game console. | Required |
+
+Each command object has its own arguments, which are listed below:
+
+Commands available can include:
+- say[Team] 
+  * Args -> String
+  * NOTE: The value after the "say" key is a string, not an object
+- kick 
+  * Args -> userid: string, reason: string
+- sm_[un]ban
+  * Args: 
+  * If ban -> player: SteamID64 String, time: u64, reason: string
+  * If unban -> player: SteamID64 String
+- sm_kick
+  * Args -> player: SteamID64 String, reason: string
+- sm_[un]gag
+  * Args -> player: SteamID64 String
+- sm_[un]mute
+  * Args -> player: SteamID64 String
+- sm_[un]silence
+  * Args -> player: SteamID64 String
+- sm_slay
+  * Args -> player: SteamID64 String
+- custom
+  * Args -> String
+  * NOTE: The value after the "custom" key is a string, not an object
 
 ### _Example Request_
 ```json
@@ -495,6 +519,7 @@ The frontend can `POST` a list of commands to the backend to execute in the in-g
       { "sayTeam" : "Team message!" },
       { "kick" : { "player" : "<gameInfo.userid>", "reason": "cheating" } },
       { "custom" : "<Insert command here>" },
+      { "sm_ban" : { "player": "76561198210264393", "time": 0, "reason": "Cheating" } }
     ]
 }
 ```
@@ -526,8 +551,7 @@ Returns the list of PlayerRecords stored on disk
 
 ***
 
-## SMCommand (`POST`)
-Returns the list of PlayerRecords stored on disk
+## SMCommand (`POST`) DEPRECATED
 
 ### URL
 `POST mac/smcommand/v1`
